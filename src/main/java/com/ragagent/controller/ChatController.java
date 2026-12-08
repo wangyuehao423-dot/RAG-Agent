@@ -58,17 +58,25 @@ public class ChatController {
         // ---- 第 2 步：拿到 StreamedAnswer（此时流还没开始跑，tokens 是惰性的）----
         StreamedAnswer sa = agent.stream(question, cid);
 
-        // ---- 第 2.5 步：先把「检索到什么」推给前端 ----
-        // 检索在 agent.stream() 里已经同步跑完（通常 200 ms 内），而模型首 token 要等
-        // 20~40 秒。这中间前端只能显示一个闪烁光标，演示时看起来就是「点了没反应」。
-        // 所以这里立刻发一个 stage 事件把命中条数告诉前端：200 毫秒内就有可见进度，
-        // 后面的长等待也有了「正在生成」的解释，而不是让人怀疑按钮没生效。
-        Map<String, Object> stage = new LinkedHashMap<>();
-        stage.put("hits", sa.sources() == null ? 0 : sa.sources().size());
-        stage.put("refused", sa.refused());
-        stage.put("message", sa.refused()
-                ? "未检索到足够相关的资料，将直接给出提示"
-                : "已检索到 " + (sa.sources() == null ? 0 : sa.sources().size()) + " 条相关资料，模型正在生成回答");
+        // ---- 第 2.5 步：把「检索到什么」推给前端 ----
+        // 检索现在是图里的一个节点，跑在订阅线程上（通常 200 ms 内完成），
+        // 而模型首 token 要等 20~40 秒。这中间前端只能显示一个闪烁光标，
+        // 所以闸门节点一判定完就回调这里，立刻发一条 stage 事件：
+        // 200 毫秒内就有可见进度，后面的长等待也有了「正在生成」的解释。
+        // 注意这里只注册回调、不立刻发——检索还没跑，此时命中条数是不存在的。
+        sa.outcome().onStage((hits, refused) -> {
+            Map<String, Object> stage = new LinkedHashMap<>();
+            stage.put("hits", hits);
+            stage.put("refused", refused);
+            stage.put("message", refused
+                    ? "未检索到足够相关的资料，将直接给出提示"
+                    : "已检索到 " + hits + " 条相关资料，模型正在生成回答");
+            try {
+                send(emitter, "stage", stage);
+            } catch (Exception ignored) {
+                // stage 只是提示，发不出去不影响正文
+            }
+        });
 
         // ---- 第 3 步：把「发事件 + 订阅 token 流」整体交给异步线程执行 ----
         //
@@ -83,12 +91,6 @@ public class ChatController {
         // 交给独立线程后，controller 立即返回、容器立刻 initialize、send 即时 flush，
         // 前端的首字时间就等于服务端真实的首 token 时间。
         Schedulers.boundedElastic().schedule(() -> {
-            // 提前 send 失败不能让整个流挂掉：前端拿不到 stage 只是少一行提示，不影响正文。
-            try {
-                send(emitter, "stage", stage);
-            } catch (Exception ignored) {
-                // 忽略：继续走正文
-            }
             // 订阅期抛出的异常（模型在流开始前就失败）必须转成 SSE error 事件，
             // 不能让它逃出去把响应打成 500 JSON。
             try {

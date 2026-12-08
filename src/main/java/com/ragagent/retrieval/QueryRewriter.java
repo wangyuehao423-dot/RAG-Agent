@@ -23,8 +23,42 @@ public class QueryRewriter {
 
     private final ChatModel chatModel;
 
+    private static final String RETRY_PROMPT = """
+            你是检索关键词提取器。上一轮用完整问句检索没有召回到足够内容，
+            这一轮要换成更容易被词法索引命中的短查询。
+            规则：
+            1. %s；
+            2. 只输出查询串，不要解释、不要加引号、不要换行；
+            3. 保留原问题里的专有名词、型号、数字。
+            """;
+
     public QueryRewriter(ChatModel chatModel) {
         this.chatModel = chatModel;
+    }
+
+    /**
+     * 重试轮改写：换一种检索策略。
+     *
+     * <p>为什么不能沿用第一轮的改写：同一句话再改一遍，得到的还是同一个问句，
+     * 检索结果也不会变——那不叫重试，叫重跑。重试要换的是<b>检索粒度</b>：
+     * 从"完整问句"退到"短关键词"，让词法一路（bigram）能命中原文里的术语。
+     */
+    public String rewriteForRetry(String question, int attempt) {
+        String hint = attempt <= 1
+                ? "把问题压缩成 3~6 个关键词，去掉疑问词和客套话，只要实体与术语"
+                : "只保留问题里最核心的 1~2 个名词，宁可短也不要长";
+        try {
+            String rewritten = chatModel.chat(List.of(
+                    SystemMessage.from(RETRY_PROMPT.formatted(hint)),
+                    UserMessage.from(question))).aiMessage().text();
+            if (rewritten == null || rewritten.isBlank()) {
+                return question;
+            }
+            return rewritten.strip().replace("\n", " ");
+        } catch (Exception e) {
+            // 改写失败就退回原问题：检索还得继续，不能因为改写器挂了整轮问答失败。
+            return question;
+        }
     }
 
     public String rewrite(String question, List<ChatMessage> history)

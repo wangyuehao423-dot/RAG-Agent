@@ -69,10 +69,11 @@
             <artifactId>langgraph4j-langchain4j</artifactId>
             <version>${langgraph4j.version}</version>
         </dependency>
+
         <dependency>
-            <groupId>org.bsc.langgraph4j</groupId>
-            <artifactId>langgraph4j-agent-executor</artifactId>
-            <version>${langgraph4j.version}</version>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
 
         <dependency>

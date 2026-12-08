@@ -19,6 +19,20 @@ public class StreamOutcome {
     private volatile boolean refused;
     private volatile int promptTokens;
     private volatile int completionTokens;
+    /** stage 事件回调：检索一结束就会被触发，此时模型还没开始吐字。 */
+    private volatile java.util.function.BiConsumer<Integer, Boolean> stageListener;
+
+    public void onStage(java.util.function.BiConsumer<Integer, Boolean> listener) {
+        this.stageListener = listener;
+    }
+
+    /** 由 Agent 在闸门节点判定完成时调用，把「命中几条、是否拒答」推给前端。 */
+    public void publishStage(int hits, boolean refused) {
+        java.util.function.BiConsumer<Integer, Boolean> listener = this.stageListener;
+        if (listener != null) {
+            listener.accept(hits, refused);
+        }
+    }
 
     public List<Source> getSources() {
         return sources;
