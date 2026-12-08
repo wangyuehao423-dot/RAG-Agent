@@ -118,7 +118,12 @@ public class RefusalArbiter {
         ToolExecutionRequest call = ai.toolExecutionRequests().get(0);
         try {
             JsonNode args = mapper.readTree(call.arguments());
-            return args.path("refused").asBoolean(false);
+            boolean refused = args.path("refused").asBoolean(false);
+            // 判成拒答会把一条现成的答案连同引用一起丢掉，属于「贵且错不起」的一次判定，
+            // 必须留痕：线上出现「明明有答案却说没检索到」时，先看这条日志和模型给的 answer。
+            log.info("拒答复核 refused={} answerLen={} args={}", refused,
+                    answer == null ? 0 : answer.length(), call.arguments());
+            return refused;
         } catch (Exception e) {
             // arguments 是模型侧按 schema 生成的合法 JSON，解析失败属于异常情况
             log.warn("拒答判定结果解析失败，按未拒答处理: {}", call.arguments(), e);

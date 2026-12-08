@@ -32,6 +32,12 @@ public final class RagRunContext {
     /** 本轮检索结果。retrieve 节点整体替换，generate 与调用方读它。 */
     private volatile List<RetrievalResult> contexts = List.of();
 
+    /** 已经推给前端的 token 数。流式下自检要靠它判断「还能不能重试」。 */
+    private final java.util.concurrent.atomic.AtomicInteger emitted = new java.util.concurrent.atomic.AtomicInteger();
+
+    /** stage 事件只发一次：多轮回边会让闸门重复判定，重复发同一件事前端只会以为卡住。 */
+    private final java.util.concurrent.atomic.AtomicBoolean stageSent = new java.util.concurrent.atomic.AtomicBoolean();
+
     public RagRunContext(String runId,
                          List<ChatMessage> history,
                          Sinks.Many<String> sink,
@@ -69,8 +75,28 @@ public final class RagRunContext {
 
     /** 检索判定完成时的回调；未注册时是空实现，直接调即可。 */
     public void publishProgress(int hits, boolean refused) {
+        // 只发第一轮：回边（自检不过退回改写）会再经过一次闸门，
+        // 那一次再发「已检索到 N 条」等于告诉前端「倒回去了」，纯噪音。
+        if (!stageSent.compareAndSet(false, true)) {
+            return;
+        }
         if (progress != null) {
             progress.accept(hits, refused);
         }
+    }
+
+    /** 生成节点每吐一个 token 调一次。 */
+    public void markEmitted() {
+        emitted.incrementAndGet();
+    }
+
+    /**
+     * 已经推给前端的 token 数。
+     *
+     * <p>自检必须读它：流式回答一旦推出去就收不回，此时再判「不合格→重生成」，
+     * 前端看到的是 A 的残句接 B 的开头，答案直接串行。非流式恒为 0。
+     */
+    public int emittedTokens() {
+        return emitted.get();
     }
 }

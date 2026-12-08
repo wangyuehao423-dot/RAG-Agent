@@ -33,6 +33,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 
@@ -75,6 +77,9 @@ public class RagGraph {
     private static final int MAX_ATTEMPTS = 3;
 
     private static final String REFUSAL_TEXT = RefusalArbiter.REFUSAL_TEXT;
+
+    /** 等流式结束信号的上限。正常一次生成 10~40 秒，留到 180 秒只兜「上游不出声」这一种情况。 */
+    private static final int STREAM_TIMEOUT_SECONDS = 180;
 
     private static final String SYSTEM_PROMPT = """
             你是一个严谨的企业知识库问答助手。请严格遵守以下规则：
@@ -226,10 +231,17 @@ public class RagGraph {
     /** 检索节点：双路召回 + RRF + 精排。片段进运行上下文，State 只留判据需要的两个分数。 */
     private NodeAction<RagState> retrieveNode() {
         return state -> {
+            long t0 = System.currentTimeMillis();
             List<RetrievalResult> results = retriever.search(state.query());
             contextOf(state).setContexts(results);
 
             RetrievalResult top = results.isEmpty() ? null : results.get(0);
+            // 检索是回边里最贵的一步（向量 + 词法 + 精排三次远程调用），
+            // 打一条含耗时与命中分的日志，才能判断「重试是换到了新结果，还是白跑一轮」。
+            log.info("检索 attempt={} query=[{}] 耗时={}ms hits={} top={} lexical={}",
+                    state.attempts() + 1, state.query(), System.currentTimeMillis() - t0,
+                    results.size(), top == null ? 0.0 : top.similarity(),
+                    top == null ? 0.0 : top.lexicalScore());
             Map<String, Object> update = new LinkedHashMap<>();
             update.put(RagState.TOP_SCORE, top == null ? 0.0 : top.similarity());
             update.put(RagState.TOP_LEXICAL, top == null ? 0.0 : top.lexicalScore());
@@ -292,6 +304,10 @@ public class RagGraph {
             StringBuilder buffer = new StringBuilder();
             AtomicReference<Throwable> failure = new AtomicReference<>();
             AtomicReference<ChatResponse> last = new AtomicReference<>();
+            // 等结束信号：这个模型的流式 chat() 会在「订阅完就开始回调」后立刻返回，
+            // 不等的话本节点拿到的是空 buffer——自检把空答案判成上游异常，回边重生成，
+            // 几轮生成同时往同一个 sink 里写，前端看到的就是两版答案拼在一起。
+            CountDownLatch finished = new CountDownLatch(1);
             streamingChatModel.chat(messages, new StreamingChatResponseHandler() {
                 @Override
                 public void onPartialResponse(String token) {
@@ -302,24 +318,41 @@ public class RagGraph {
                     if (sink != null) {
                         sink.tryEmitNext(token);
                     }
+                    context.markEmitted();
                 }
 
                 @Override
                 public void onCompleteResponse(ChatResponse response) {
                     last.set(response);
+                    finished.countDown();
                 }
 
                 @Override
                 public void onError(Throwable error) {
                     failure.set(error);
+                    finished.countDown();
                 }
             });
+            boolean done;
+            try {
+                done = finished.await(STREAM_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("流式生成被中断", e);
+            }
+            if (!done) {
+                throw new IllegalStateException("流式生成超时：" + STREAM_TIMEOUT_SECONDS + " 秒未收到结束信号");
+            }
             Throwable error = failure.get();
             if (error != null) {
                 // 抛出去让图走到错误出口，Controller 把 SSE 打成 error 事件，而不是静默返回空答案。
                 throw new IllegalStateException("流式生成失败", error);
             }
             ChatResponse response = last.get();
+            if (buffer.length() == 0) {
+                // 等到结束信号却是空的：上游确实吐了空 delta。
+                log.warn("流式生成未产出任何 token：question={}", state.question());
+            }
             return answerState(buffer.toString(), usageIn(response), usageOut(response));
         };
     }
@@ -340,15 +373,22 @@ public class RagGraph {
         return state -> {
             String answer = state.answer() == null ? "" : state.answer().strip();
             boolean exhausted = state.attempts() >= MAX_ATTEMPTS;
+            // 流式下已经吐给前端的字收不回来。这时候再回边重生成，
+            // 用户看到的是上一版的残句直接接上新一版开头（实测：一份答案里出现两段对不上的流程描述）。
+            // 所以流已开就只认这一次，宁可带瑕疵收尾，也不给前端拼接两版答案。
+            boolean alreadyStreamed = contextOf(state).emittedTokens() > 0;
 
             if (answer.isEmpty()) {
-                return Map.of(RagState.DECISION, exhausted ? RagState.GO_REFUSE : RagState.GO_RETRY);
+                return Map.of(RagState.DECISION, exhausted || alreadyStreamed ? RagState.GO_REFUSE : RagState.GO_RETRY);
             }
             if (answer.contains(REFUSAL_TEXT)) {
-                return Map.of(RagState.DECISION, RagState.GO_REFUSE);
+                // 同样是「已经吐出去就收不回」：拒答出口会把 ANSWER 覆写成规定话术，
+                // 前端却已经看到了正文——两边对不上，观感是「答完又说不认识」。
+                return Map.of(RagState.DECISION, alreadyStreamed ? RagState.GO_END : RagState.GO_REFUSE);
             }
             if (!answer.contains("[来源")) {
-                return Map.of(RagState.DECISION, exhausted ? RagState.GO_END : RagState.GO_RETRY);
+                return Map.of(RagState.DECISION,
+                        exhausted || alreadyStreamed ? RagState.GO_END : RagState.GO_RETRY);
             }
             boolean refusedByModel;
             try {
@@ -357,6 +397,13 @@ public class RagGraph {
                 // 复核失败不该把一条带引用的好答案丢掉，按未拒答处理。
                 log.warn("拒答复核调用失败，按未拒答处理：{}", e.getMessage());
                 refusedByModel = false;
+            }
+            if (refusedByModel && alreadyStreamed) {
+                // 复核判「拒答」，但正文已经流给前端了。这时走拒答出口只会把状态改成
+                // refused=true、引用清零，用户看到的是「有答案 + 无来源 + 拒答标记」。
+                // 以已经发出去的那份为准，改为正常收尾，引用照常带出。
+                log.warn("复核判拒答但正文已流式发出，按正常结束处理：question={}", state.question());
+                return Map.of(RagState.DECISION, RagState.GO_END);
             }
             return Map.of(RagState.DECISION, refusedByModel ? RagState.GO_REFUSE : RagState.GO_END);
         };
