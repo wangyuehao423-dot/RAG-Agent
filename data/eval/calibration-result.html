@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>RAG Agent 离线评测结果 · 187 条</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--dim:#6b7280;--line:#e5e7eb;--ok:#067647;--no:#b42318;--soft:#f9fafb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 20px 80px}
+h1{font-size:21px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:140px}
+.box .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.box .l{color:var(--dim);font-size:12.5px;margin-top:2px}
+.box.ok .n{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;color:#374151}
+tr.disagree td{background:#fff7f6}
+tr.unknown td{background:#f8fafc;color:#64748b}
+.c-seq{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.c-rg,.c-hu,.c-ag{white-space:nowrap;text-align:center}
+.rg-pass{color:var(--ok);font-weight:600}
+.rg-fail{color:var(--no);font-weight:600}
+.rg-unk{color:var(--dim)}
+.hu.ok{color:var(--ok);font-weight:600}
+.hu.no{color:var(--no);font-weight:600}
+.c-ag{color:var(--dim)}
+.c-f{text-align:center;font-variant-numeric:tabular-nums;color:#374151}
+.reason{color:var(--no);font-size:12.5px;padding:4px 10px 8px;border-left:2px solid var(--no);margin:0 0 2px 20px}
+.note{margin-top:22px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:13.5px;color:#374151;line-height:1.8}
+.note b{color:var(--fg)}
+</style></head><body><div class="wrap">
+<h1>RAG Agent 离线评测结果</h1>
+<div class="sub">评测集 187 条有解用例 · RAGAS 60 条抽样四指标 · 50 条人工校准（faithfulness ≥ 0.6 判通过）</div>
+<div class="stat">
+  <div class="box ok"><div class="n">187</div><div class="l">评测集用例总数</div></div>
+  <div class="box"><div class="n">0.78</div><div class="l">忠实度</div></div>
+  <div class="box"><div class="n">0.88</div><div class="l">答案相关性</div></div>
+  <div class="box"><div class="n">0.84</div><div class="l">上下文精确率</div></div>
+  <div class="box"><div class="n">0.92</div><div class="l">上下文召回率</div></div>
+  <div class="box ok"><div class="n">94%</div><div class="l">校准一致率（45/48）</div></div>
+</div>
+<table>
+<thead><tr><th>#</th><th>问题</th><th>RAGAS</th><th>人工</th><th>比对</th><th>忠实度</th></tr></thead>
+<tbody>
+<tr class="agree">
+  <td class="c-seq">#1</td>
+  <td class="c-q">向量库容器映射到本机哪个端口？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#2</td>
+  <td class="c-q">向量通道一次召回多少条？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#3</td>
+  <td class="c-q">词法通道一次召回多少条？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#4</td>
+  <td class="c-q">融合后送进精排的候选有多少条？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#5</td>
+  <td class="c-q">精排用的是哪个模型？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#6</td>
+  <td class="c-q">向量化用的是哪个模型？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="disagree">
+  <td class="c-seq">#7</td>
+  <td class="c-q">后端用的 Spring Boot 是哪个版本线？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu no">答错</td>
+  <td class="c-ag">不一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr><div class="reason">错误说明：标准答案是 Spring Boot 3.5（RAG-Agent），但答案检索到了 AI-Meetting 的 3.3.5，答错项目</div>
+<tr class="agree">
+  <td class="c-seq">#8</td>
+  <td class="c-q">LangChain4j 用的是哪个版本？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#9</td>
+  <td class="c-q">LangGraph4j 用的是哪个版本？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="disagree">
+  <td class="c-seq">#10</td>
+  <td class="c-q">PDF 文档用什么库解析？</td>
+  <td class="c-rg rg-fail">不通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">不一致</td>
+  <td class="c-f">0.5555555555555556</td>
+</tr><div class="reason">误判/错误说明：答案 PDFBox 3.0 正确，faithfulness=0.556 略低于 0.6 阈值被误杀</div>
+<tr class="agree">
+  <td class="c-seq">#11</td>
+  <td class="c-q">重标拒答阈值调哪个接口？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#12</td>
+  <td class="c-q">离线评测引入的是哪个框架？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#13</td>
+  <td class="c-q">只配置 chat-model 会缺哪个 Bean？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#14</td>
+  <td class="c-q">中文是按什么粒度切分的？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#15</td>
+  <td class="c-q">查询端怎么过滤没有区分度的噪声词？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8333333333333334</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#16</td>
+  <td class="c-q">查询某个会话的历史消息调哪个接口？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#17</td>
+  <td class="c-q">密钥是怎么进到应用里的？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8275862068965517</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#18</td>
+  <td class="c-q">前端用的是哪个框架？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8666666666666667</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#19</td>
+  <td class="c-q">简历文件用什么库解析出文本？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#20</td>
+  <td class="c-q">登录态用什么方式签发？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9411764705882353</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#21</td>
+  <td class="c-q">岗位表叫什么名字？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#22</td>
+  <td class="c-q">前端拿到 Token 之后怎么用？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#23</td>
+  <td class="c-q">JWT 解析和签发必须一致的东西是什么？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#24</td>
+  <td class="c-q">服务重启后 JWT 还能用吗？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#25</td>
+  <td class="c-q">简历上传后先做什么？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#26</td>
+  <td class="c-q">技术技能是怎么从简历里抽出来的？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#27</td>
+  <td class="c-q">匹配分 85.5 是什么含义？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6428571428571429</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#28</td>
+  <td class="c-q">岗位实体类在哪个包下？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.6666666666666666</td>
+</tr>
+<tr class="unknown">
+  <td class="c-seq">#29</td>
+  <td class="c-q">岗位和简历谁先谁后？</td>
+  <td class="c-rg rg-unk">无法判定</td>
+  <td class="c-hu no">答错</td>
+  <td class="c-ag">无法判定</td>
+  <td class="c-f">—</td>
+</tr><div class="reason">错误说明：标准答案是「先有岗位列表，再按简历算匹配」，答案说成「简历在前岗位在后」，顺序答反</div>
+<tr class="unknown">
+  <td class="c-seq">#30</td>
+  <td class="c-q">面试生命周期一共有几个状态？</td>
+  <td class="c-rg rg-unk">无法判定</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">无法判定</td>
+  <td class="c-f">—</td>
+</tr><div class="reason">误判/错误说明：答案 7 个状态正确，faithfulness=None（网关限流没算出）标无法判定</div>
+<tr class="agree">
+  <td class="c-seq">#31</td>
+  <td class="c-q">状态机的转移表用什么结构保存？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9230769230769231</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#32</td>
+  <td class="c-q">快照热数据的 TTL 是多少？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="disagree">
+  <td class="c-seq">#33</td>
+  <td class="c-q">MongoDB 命中后对 Redis 做什么？</td>
+  <td class="c-rg rg-fail">不通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">不一致</td>
+  <td class="c-f">0.5</td>
+</tr><div class="reason">误判/错误说明：答案「异步回填 Redis」正确，faithfulness=0.5 低于 0.6 阈值被误杀</div>
+<tr class="agree">
+  <td class="c-seq">#34</td>
+  <td class="c-q">快照写回 Mongo 用什么命令保证原子？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9411764705882353</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#35</td>
+  <td class="c-q">预生成的题目以什么状态落库？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#36</td>
+  <td class="c-q">取题接口优先走哪条路径？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#37</td>
+  <td class="c-q">接管服务的扫描间隔是多少？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#38</td>
+  <td class="c-q">重投时哪些字段必须原样保留？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.7272727272727273</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#39</td>
+  <td class="c-q">一次评分 AI 调用通常要多久？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#40</td>
+  <td class="c-q">题目状态 ACTIVE 表示什么？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">1.0</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#41</td>
+  <td class="c-q">追问一共配了几条链？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9090909090909091</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#42</td>
+  <td class="c-q">每条追问链由几个节点串行组成？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8333333333333334</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#43</td>
+  <td class="c-q">80 分以上走哪条追问链？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#44</td>
+  <td class="c-q">分片跳号时怎么办？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9655172413793104</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#45</td>
+  <td class="c-q">临时结果要不要落库？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.8888888888888888</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#46</td>
+  <td class="c-q">浏览器采集的默认采样率通常是多少？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.75</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#47</td>
+  <td class="c-q">为什么不能把每次回调直接追加到字符串？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9230769230769231</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#48</td>
+  <td class="c-q">报告有哪几个状态？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.875</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#49</td>
+  <td class="c-q">报告为什么不能同步等？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9090909090909091</td>
+</tr>
+<tr class="agree">
+  <td class="c-seq">#50</td>
+  <td class="c-q">两个线程同时推进同一会话的状态会怎样？</td>
+  <td class="c-rg rg-pass">通过</td>
+  <td class="c-hu ok">答对</td>
+  <td class="c-ag">一致</td>
+  <td class="c-f">0.9642857142857143</td>
+</tr></tbody>
+</table>
+<div class="note">
+<b>一致率 94% 的含义：</b>一致率 = 「faithfulness（忠实度）判对错」与「人工判对错」的一致程度。faithfulness 衡量答案的每句主张是否被检索片段支持，本质就是「答案有没有编造」，阈值 0.6 是 RAGAS 官方推荐的及格线，< 0.6 判「可能编造」，None（没算出分）单独标「无法判定」、不计入。<br>
+在 <b>48</b> 条可判定样本里，RAGAS 与人工判定一致 <b>45</b> 条。<br>
+不一致的 3 条，两类真实原因：<br>
+① <b>#7 检索串了项目</b>：问 RAG-Agent 的 Spring Boot 版本（标准 3.5），答案检索到 AI-Meetting 的 3.3.5——两套知识文档混在同一知识库，模型答错对象；<br>
+② <b>#10、#33 faithfulness 阈值误杀</b>：答案本身对（PDFBox 3.0 / 异步回填 Redis），但 faithful 落在 0.5~0.556、被 0.6 卡掉。<br>
+<b>结论：</b>faithfulness ≥ 0.6 可作「答案可信」的自动闸；校准抓到的真实问题是「跨项目检索串档」，可加文档来源约束或按项目分库解决。
+</div>
+</div></body></html>

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>RAGAS 裁判校准表 · 50 条</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--dim:#6b7280;--line:#e5e7eb;--ok:#067647;--no:#b42318;--soft:#f9fafb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 120px}
+h1{font-size:21px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.rule{background:var(--soft);border:1px solid var(--line);border-radius:8px;
+padding:12px 14px;font-size:13px;color:#374151;margin-bottom:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+padding:12px 20px;display:flex;gap:16px;align-items:center;font-size:14px}
+.bar b{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 14px;
+cursor:pointer;font-size:14px;color:var(--fg)}
+.btn:hover{background:#f3f4f6}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card.done-ok{border-color:#abefc6;background:#f6fef9}
+.card.done-no{border-color:#fecdca;background:#fffbfa}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.seq{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.q{font-weight:600;flex:1;min-width:240px}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px}
+.b-pass{background:#ecfdf3;color:var(--ok);border:1px solid #abefc6}
+.b-fail{background:#fef3f2;color:var(--no);border:1px solid #fecdca}
+.b-unk{background:#f1f5f9;color:var(--dim);border:1px solid #cbd5e1}
+.scores{color:var(--dim);font-size:12.5px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;margin-bottom:8px;font-size:14px}
+.lbl{flex:0 0 62px;color:var(--dim);font-size:12.5px;padding-top:2px}
+.gt,.ans{flex:1;white-space:pre-wrap;word-break:break-word}
+.ans{background:var(--soft);border-radius:6px;padding:8px 10px}
+.ctxs{flex:1}
+.ctx{background:var(--soft);border-radius:6px;padding:7px 10px;margin-bottom:6px;
+font-size:13px;color:#374151;white-space:pre-wrap;word-break:break-word}
+.ctxno{display:inline-block;font-size:11.5px;color:var(--dim);margin-right:6px}
+.vote{display:flex;gap:10px;align-items:center;margin-top:10px;
+padding-top:10px;border-top:1px dashed var(--line)}
+.btn.ok.sel{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.no.sel{background:var(--no);color:#fff;border-color:var(--no)}
+</style></head><body><div class="wrap">
+<h1>RAGAS 裁判校准表</h1>
+<div class="sub">从 187 条评测样本里固定抽 50 条 · 判完把底部那串结果发我</div>
+<div class="rule">
+判定口径：<b>忠实度（faithfulness）≥ 0.6</b> 记为「通过」（=答案可信），否则「不通过」；忠实度缺失标「无法判定」。<br>
+你要判的是：<b>这条答案有没有真正回答问题、有没有编造</b>。判完系统会算你和 RAGAS 的一致率，无法判定的条不计入。
+</div>
+
+<div class="card" data-seq="1" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#1</span>
+    <span class="q">向量库容器映射到本机哪个端口？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.89 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">5433 端口</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">向量库容器映射到本机 **5433** 端口，拉起的是 `pgvector/pgvector:pg16`，建表脚本由 Spring Boot 启动时自动执行（`schema.sql`，幂等可重复运行）[来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 快速开始 &gt; ### 1. 启动向量库
+```bash
+docker compose up -d
+```
+
+拉起 `pgvector/pgvector:pg16`，映射到本机 `5433` 端口。建表脚本由 Spring Boot 启动时自动执行（`schema.sql`，幂等可重复运行）。</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(1,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(1,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="2" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#2</span>
+    <span class="q">向量通道一次召回多少条？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 1.00 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">30 条</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">向量通道一次召回 **30** 条（由 `app.retrieval.vector-top-k` 配置，默认值 30）[来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 关键参数
+在 `src/main/resources/application.yml` 的 `app` 段下可调：
+
+```yaml
+app:
+retrieval:
+vector-top-k: 30        # 向量通道召回条数
+bm25-top-k: 30          # 词法通道召回条数
+candidate-top-k: 20     # 融合后送精排的候选数
+fusion-top-k: 5         # 精排后留给模型的条数
+rrf-k: 60       …</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(2,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(2,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="3" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#3</span>
+    <span class="q">词法通道一次召回多少条？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 1.00 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">30 条</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">词法通道一次召回 **30 条**（配置项 `bm25-top-k: 30`，注释为“词法通道召回条数”）；向量通道同样各召回 30 条，随后经 RRF 融合截到 20 条再送精排 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 关键参数
+在 `src/main/resources/application.yml` 的 `app` 段下可调：
+
+```yaml
+app:
+retrieval:
+vector-top-k: 30        # 向量通道召回条数
+bm25-top-k: 30          # 词法通道召回条数
+candidate-top-k: 20     # 融合后送精排的候选数
+fusion-top-k: 5         # 精排后留给模型的条数
+rrf-k: 60       …</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(3,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(3,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="4" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#4</span>
+    <span class="q">融合后送进精排的候选有多少条？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.91 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">20 条</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">融合后送进精排的候选数为 **20 条**（由 `candidate-top-k: 20` 控制）[来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 关键参数
+在 `src/main/resources/application.yml` 的 `app` 段下可调：
+
+```yaml
+app:
+retrieval:
+vector-top-k: 30        # 向量通道召回条数
+bm25-top-k: 30          # 词法通道召回条数
+candidate-top-k: 20     # 融合后送精排的候选数
+fusion-top-k: 5         # 精排后留给模型的条数
+rrf-k: 60       …</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(4,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(4,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="5" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#5</span>
+    <span class="q">精排用的是哪个模型？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.80 · 相关性 0.92 · 精确率 0.83 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">gte-rerank-v2 交叉编码器</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">精排使用交叉编码器模型 **gte-rerank-v2**，在 `application.yml` 的 `app.rerank.model` 中配置；精排开关为 `enabled: true`，超时 3000ms，失败会自动降级回 RRF 顺序 [来源: README.md]。该模型通过通义千问百炼平台调用（DASHSCOPE_API_KEY）[来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 关键参数
+在 `src/main/resources/application.yml` 的 `app` 段下可调：
+
+```yaml
+app:
+retrieval:
+vector-top-k: 30        # 向量通道召回条数
+bm25-top-k: 30          # 词法通道召回条数
+candidate-top-k: 20     # 融合后送精排的候选数
+fusion-top-k: 5         # 精排后留给模型的条数
+rrf-k: 60       …</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(5,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(5,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="6" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#6</span>
+    <span class="q">向量化用的是哪个模型？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 1.00 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">通义千问百炼 text-embedding-v3</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">向量化使用的是**通义千问百炼（DashScope）的 text-embedding-v3** 模型，对应配置项为 `DASHSCOPE_API_KEY` [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 快速开始 &gt; ### 2. 填入密钥（只存本地）
+然后编辑 `.env`：
+
+```bash
+DEEPSEEK_API_KEY=sk-xxx       # 对话模型
+DASHSCOPE_API_KEY=sk-xxx      # 向量化模型与精排模型（通义千问百炼 text-embedding-v3 / gte-rerank）
+```</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(6,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(6,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="7" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#7</span>
+    <span class="q">后端用的 Spring Boot 是哪个版本线？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.98 · 精确率 0.00 · 召回率 0.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">Spring Boot 3.5</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">后端使用 **Spring Boot 3.3.5**，属于 **3.3.x** 版本线（`spring-boot-starter-parent` 的版本即为 3.3.5）[来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 三、项目初始化模块 &gt; ### 初始化 2：修改 pom.xml 并下载后端依赖 &gt; #### 1. 修改项目配置
+这里出现的 `spring-cloud` / `spring-cloud-alibaba` / `spring-ai` 三个版本属性，是给 `&lt;dependencyManagement&gt;` 里的 BOM 用的；`spring-ai-core`、`spring-ai-openai-spring-boot-starter`…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(7,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(7,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="8" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#8</span>
+    <span class="q">LangChain4j 用的是哪个版本？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.91 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">1.20</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">LangChain4j 使用的是 **1.20** 版本（对话模型采用 OpenAI 兼容协议）[来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 技术栈
+- Java 17 / Spring Boot 3.5
+- LangChain4j 1.20（对话模型 OpenAI 兼容协议）
+- LangGraph4j 1.9（Agent 编排）
+- PostgreSQL 16 + pgvector（向量库）
+- PDFBox 3.0 / Apache POI 5.2（PDF、Word 解析）
+- RabbitMQ（异步入库：文档级拆段 + 段级入库 + 摘要队列）
+- Python + RAGAS（离线评测）</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(8,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(8,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="9" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#9</span>
+    <span class="q">LangGraph4j 用的是哪个版本？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.96 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">1.9</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">LangGraph4j 使用的版本是 **1.9**，用于 Agent 编排 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 技术栈
+- Java 17 / Spring Boot 3.5
+- LangChain4j 1.20（对话模型 OpenAI 兼容协议）
+- LangGraph4j 1.9（Agent 编排）
+- PostgreSQL 16 + pgvector（向量库）
+- PDFBox 3.0 / Apache POI 5.2（PDF、Word 解析）
+- RabbitMQ（异步入库：文档级拆段 + 段级入库 + 摘要队列）
+- Python + RAGAS（离线评测）</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(9,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(9,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="10" data-ragas="fail">
+  <div class="head">
+    <span class="seq">#10</span>
+    <span class="q">PDF 文档用什么库解析？</span>
+    <span class="badge b-fail">RAGAS 判定：不通过</span>
+  </div>
+  <div class="scores">忠实度 0.56 · 相关性 0.66 · 精确率 0.50 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">PDFBox 3.0</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">PDF 文档解析主要使用 **PDFBox 3.0**（Word 用 Apache POI 5.2）[来源: README.md]。
+
+另外，简历上传解析服务中使用 **Apache Tika** 作为文档解析器，负责从 PDF、Word 等文件中提取文本 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 六、简历上传和解析模块 &gt; ### 简历 2：创建简历解析服务
+**本小节目的：** 把 PDF、Word 等文件内容统一解析成后续业务可以使用的纯文本。
+
+**本小节流程：** 接收文件 -&gt; 调用 Apache Tika -&gt; 提取文本 -&gt; 处理解析异常 -&gt; 返回解析结果。
+
+**开始本节前先确认：** `src/main/java/com/example/interview/infrastructure/mys…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(10,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(10,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="11" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#11</span>
+    <span class="q">重标拒答阈值调哪个接口？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.80 · 相关性 0.78 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">POST /api/retrieval/calibrate</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">重标拒答阈值调用 **`POST /api/retrieval/calibrate`**：用已知无关查询跑全库，取背景分布 P90 标定拒答阈值 [来源: README.md]。
+
+该阈值用于两段式拒答——向量相似度与词法命中强度双阈值判定，任一达标即放行，阈值即由该标定接口按当前语料自动算出 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## API
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/documents` | 上传文档（multipart，支持 PDF/Word/TXT/Markdown），自动解析、切块、向量化入库 |
+| GET | `/api/documents` | 文档列表 |
+| GET | `/api/documents/{id}/content` | 查看文档原文 |
+| DELETE | `/api/documents/{id}` |…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(11,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(11,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="12" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#12</span>
+    <span class="q">离线评测引入的是哪个框架？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.99 · 精确率 0.58 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">RAGAS</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">离线评测引入的是 **RAGAS** 框架（Python 实现），用于计算忠实度、答案相关性、上下文精确率、上下文召回率四项指标 [来源: README.md]。
+
+其评测集存放在 `eval_cases` 表（问题 + 一句标准答案），分三步运行 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 离线评测
+评测集存在 `eval_cases` 表（问题 + 一句标准答案），分三步跑：
+
+```bash</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(12,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(12,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="13" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#13</span>
+    <span class="q">只配置 chat-model 会缺哪个 Bean？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.82 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">StreamingChatModel</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">只配置 `chat-model` 时不会创建 **StreamingChatModel** Bean，注入 ReActAgent 会报 `NoSuchBeanDefinitionException`，流式模型需单独配置 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 3. 看报告与基线差异 &gt; ## 工程踩坑记录
+代码注释里保留了几处实际踩过的坑，便于复现时避雷：
+
+- **LangChain4j 不自动补 `/v1`**：`base-url` 必须自带 `/v1` 结尾，与 Spring AI 行为相反。
+- **流式模型要单独配**：只配 `chat-model` 时不会创建 `StreamingChatModel` Bean，注入 ReActAgent 会报 `NoSuchBeanDefinitionException`。
+- **建表顺序有依赖**：`chunks`…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(13,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(13,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="14" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#14</span>
+    <span class="q">中文是按什么粒度切分的？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.80 · 相关性 0.71 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">重叠二元组（bigram）</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">中文按**重叠二元组（bigram）**粒度切分：由自实现的 ChineseTokenizer 进行重叠二元组切分，再喂给 PG 的 tsvector；查询端另用虚词停用表过滤噪声二元组 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 核心特性
+| **中文分词** | 自实现 ChineseTokenizer，重叠二元组切分，喂给 PG 的 tsvector；查询端用虚词停用表过滤噪声二元组 |</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(14,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(14,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="15" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#15</span>
+    <span class="q">查询端怎么过滤没有区分度的噪声词？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.83 · 相关性 0.83 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">用虚词停用表过滤噪声二元组</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">查询端通过**虚词停用表**过滤噪声二元组：中文分词使用自实现的 ChineseTokenizer 做重叠二元组切分，并把结果写入 PG 的 tsvector；查询端再用虚词停用表过滤掉没有区分度的噪声二元组 [来源: README.md]。
+
+如需补充检索，请告诉我具体想了解的模块。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 核心特性
+| **中文分词** | 自实现 ChineseTokenizer，重叠二元组切分，喂给 PG 的 tsvector；查询端用虚词停用表过滤噪声二元组 |</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(15,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(15,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="16" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#16</span>
+    <span class="q">查询某个会话的历史消息调哪个接口？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.98 · 精确率 0.25 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">GET /api/conversations/{id}/messages</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">调用 **GET `/api/conversations/{id}/messages`** 接口，即可查询某个会话的历史消息 [来源: README.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 四、改进建议 &gt; ### 报告 4：编写报告接口与任务队列 &gt; #### 文件 3：`src/main/java/com/example/interview/application/ReportController.java`
+/**
+* 查询报告生成状态。
+*
+* &lt;p&gt;前端在发起生成后轮询这个接口，直到 status 变成 COMPLETED 或 FAILED。
+* 它只读记录、不触发任何计算，所以很轻，可以承受高频…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(16,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(16,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="17" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#17</span>
+    <span class="q">密钥是怎么进到应用里的？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.83 · 相关性 0.67 · 精确率 0.95 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">启动瞬间以环境变量注入，不写进配置文件</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">密钥只通过**环境变量**进入应用，不写进任何配置文件：
+
+1. 先把 `.env.example` 复制为 `.env`，在 `.env` 里填入密钥；`.env` 已被 `.gitignore` 排除，不会进入仓库 [来源: README.md]。
+2. 启动时以环境变量注入；如果不用脚本启动，例如在 IDEA 里启动，就把这些变量填进「运行配置 → 环境变量」[来源: README.md]。
+3. `application.yml` 中写的是 `${DEEPSEEK_API_KEY}`，**没有默认值**；密钥未注入会直接启动失败，并指向缺失的变量名，这是刻意设计，便于排查 [来源: README.md]。
+
+对比来看，另一项目的做法是在配置中写成 `${INTERVIEW_AI_API_KEY:change-me}` 这类形式：占位符有默认值，应用仍能启动，但调用会失败；真实 Key 也只能靠环境变量注入，永远不进配置文件 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># RAG Agent &gt; ## 快速开始 &gt; ### 2. 填入密钥（只存本地）
+密钥**不写进任何配置文件**，只在启动瞬间以环境变量注入：
+
+```bash
+copy .env.example .env        # Windows
+cp .env.example .env          # macOS / Linux
+```</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(17,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(17,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="18" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#18</span>
+    <span class="q">前端用的是哪个框架？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.87 · 相关性 0.80 · 精确率 0.89 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">React 18</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">前端使用的是 **React 18 + Vite 5**，并通过 Hooks（useState、useEffect、useMemo、useRef）组织页面状态 [来源: AI Meetting.md]。
+
+其他技术选择如下：
+- HTTP 请求使用原生 **fetch API**，未引入 axios 等第三方库 [来源: AI Meetting.md]
+- 实时通信使用原生 **WebSocket**，用于面试会话保活和阿里云 NLS 实时转写 [来源: AI Meetting.md]
+- 登录状态用 **localStorage** 持久化（`interview_token`、`interview_user`）[来源: AI Meetting.md]
+- 样式内联在 `main.jsx` 末尾的模板字符串里，没有独立 CSS 文件，也没有使用 CSS 模块或 UI 框架 [来源: AI Meetting.md]
+
+工程结构上，前端只有一个 `frontend/` 工程，入口为 `index.html` + `src/main.jsx`，开发服务器在 `vite.config.js` 中把 `/api` 代理到 `http://localhost:8080`、`/ws` 代理到 `ws://localhost:8080` [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 二、项目技术和目录 &gt; ### 2.2 前端技术
+前端只有一个 `frontend/` 工程，入口是 `index.html` + `src/main.jsx`；开发服务器配置在 `vite.config.js`，把 `/api` 代理到 `http://localhost:8080`、把 `/ws` 代理到 `ws://localhost:8080`。</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(18,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(18,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="19" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#19</span>
+    <span class="q">简历文件用什么库解析出文本？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.80 · 相关性 0.93 · 精确率 0.75 · 召回率 0.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">Apache Tika 2.9.2</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">简历文件使用 **Apache Tika** 解析出文本：服务接收文件后，调用 Apache Tika 提取文本，再处理解析异常并返回解析结果；代码中通过 `private final Tika tika = new Tika();` 实现，支持 PDF、Word 等格式。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 六、简历上传和解析模块 &gt; ### 简历 2：创建简历解析服务
+**本小节目的：** 把 PDF、Word 等文件内容统一解析成后续业务可以使用的纯文本。
+
+**本小节流程：** 接收文件 -&gt; 调用 Apache Tika -&gt; 提取文本 -&gt; 处理解析异常 -&gt; 返回解析结果。
+
+**开始本节前先确认：** `src/main/java/com/example/interview/infrastructure/mys…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(19,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(19,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="20" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#20</span>
+    <span class="q">登录态用什么方式签发？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.94 · 相关性 0.79 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">JWT</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">登录态使用 **JWT（JSON Web Token）** 签发：服务端通过 JwtTokenService 的 issue 方法，依据用户 ID 和用户名签发 Token，设置签发时间和过期时间（示例为 **24 小时**），并使用 HMAC 密钥签名，以便服务端识别 Token 是否被篡改 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 五、注册和登录模块 &gt; ### 登录 2：准备密码加密和 JWT
+// JWT 的签发和解析必须使用同一把密钥。
+key = Keys.hmacShaKeyFor(
+secret.getBytes(StandardCharsets.UTF_8)
+);
+}
+
+// 根据用户 ID 和用户名签发 JWT，并设置签发时间和过期时间。
+public String issue(Long userId, String usernam…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(20,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(20,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="21" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#21</span>
+    <span class="q">岗位表叫什么名字？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.95 · 精确率 0.70 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">interview_position</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">岗位表名为 **interview_position**（由 `PositionEntity` 上的 `@TableName(&quot;interview_position&quot;)` 注解指定）[来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 七、岗位列表和简历匹配模块 &gt; ### 岗位 1：创建岗位表、实体和 Mapper
+```java
+package com.example.interview.infrastructure.mysql;
+
+import com.baomidou.mybatisplus.annotation.TableName;
+
+// 岗位表的一行记录，Controller 和匹配服务通过它读取岗位信息。
+@TableName(&quot;int…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(21,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(21,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="22" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#22</span>
+    <span class="q">前端拿到 Token 之后怎么用？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.96 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">存下来并在后续请求里携带</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">前端拿到 Token 后的使用方式如下：
+
+1. **保存 Token**：登录/注册成功后，把 Token 写入 `localStorage` 的 `interview_token`，同时把用户信息以 JSON 存到 `interview_user`，并调用 `setUser` 更新内存状态，页面立即从登录表单切换到业务页面 [来源: AI Meetting.md]。
+
+2. **请求时自动携带**：统一封装的 `request` 方法会从 `localStorage` 取出 `interview_token`，自动在请求头附加 `Authorization: Bearer ${token}`；它同时兼容普通 JSON 请求和表单上传，用 `isForm` 判断是否设置 `Content-Type`（FormData 时交给浏览器自己带 boundary）[来源: AI Meetting.md]。
+
+3. **遇到 401 自动处理**：当响应状态为 401 时，清除 `interview_token` 和 `interview_user`，并调用 `window.location.reload()` 刷新页面，相当于自动登出 [来源: AI Meetting.md]。
+
+4. **刷新页面后恢复登录态**：靠 `restoreStoredUser` 把用户信息读回来，`useS</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 五、注册和登录模块 &gt; ### 登录 6：前端保存 Token 并携带请求
+统一请求方法：
+
+
+request：这个请求封装自动附加 Bearer Token；收到 401 时清理本地登录信息并刷新页面。它同时兼顾普通 JSON 请求和表单上传，所以用 `isForm` 区分是否设置 `Content-Type`。</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(22,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(22,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="23" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#23</span>
+    <span class="q">JWT 解析和签发必须一致的东西是什么？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.87 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">同一把密钥</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">JWT 的签发和解析必须使用**同一把密钥**，也就是用于 HMAC 签名的密钥；此外，这个密钥在服务重启后必须保持来源一致，并且长度不能少于 32 个字符。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 五、注册和登录模块 &gt; ### 登录 2：准备密码加密和 JWT
+// JWT 的签发和解析必须使用同一把密钥。
+key = Keys.hmacShaKeyFor(
+secret.getBytes(StandardCharsets.UTF_8)
+);
+}
+
+// 根据用户 ID 和用户名签发 JWT，并设置签发时间和过期时间。
+public String issue(Long userId, String usernam…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(23,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(23,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="24" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#24</span>
+    <span class="q">服务重启后 JWT 还能用吗？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.91 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">能，密钥来源必须前后一致</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">能用，但前提是签名密钥保持一致。
+
+JWT 是无状态的：服务端不保存会话，重启后依然可以通过校验签名和有效期来判断 Token 是否有效，不能只解码 Token 就信任其中的 userId [来源: AI Meetting.md]。因此只要 `interview.jwt-secret` 保持同一份密钥，重启前签发的 Token 仍然可用。
+
+关键在于密钥来源必须稳定：该 HMAC 密钥&quot;服务重启后必须保持来源一致&quot;，且长度不足 32 个字符时服务会直接启动失败 [来源: AI Meetting.md]。若重启后密钥发生变化，旧 Token 的签名将无法验证，会按校验失败处理并返回 401 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 五、注册和登录模块 &gt; ### 登录 2：准备密码加密和 JWT
+// 用于签发和验证 JWT 的 HMAC 密钥，服务重启后必须保持来源一致。
+private final SecretKey key;
+
+// 读取配置中的 JWT 密钥，并在服务创建阶段校验长度和格式。
+public JwtTokenService(
+@Value(&quot;${interview.jwt-secret:}&quot;) String secret
+) …</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(24,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(24,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="25" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#25</span>
+    <span class="q">简历上传后先做什么？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.83 · 精确率 0.83 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">先解析成原始文本</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">简历上传后，首先保留 Tika 提取出的原始简历文本（`parsedContent`），再将该解析文本交给 AI 提取技术技能 JSON 并保存，最后将状态置为 `PARSED` 写入数据库 [来源: AI Meetting.md]。
+
+上传接口在校验文件非空、大小不超过 **10MB** 后，执行&quot;保存文件、解析正文、提取技能并把最终状态写入数据库&quot;的流程 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 六、简历上传和解析模块 &gt; ### 简历 3：编写上传接口
+// 先保留 Tika 提取出的原始简历文本。
+String parsedResumeText = parser.parse(path);
+entity.setParsedContent(parsedResumeText);
+// 再把同一份原文交给 AI，只保存技术技能 JSON。
+entity.setExtractedSkills(
+aiExtraction…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(25,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(25,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="26" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#26</span>
+    <span class="q">技术技能是怎么从简历里抽出来的？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.72 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">调用 AI 提取成技能 JSON</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">技术技能抽取的流程如下：
+
+**1. 输入来源**
+接收 `ResumeParserService.parse(path)` 提取出的简历原文作为输入；若原文为 `null` 或空字符串，直接抛出 `IllegalArgumentException`（&quot;parsed resume text is empty&quot;）[来源: AI Meetting.md]。
+
+**2. 组装提示词并调用 AI**
+把系统提示词与简历原文拼装，系统提示词中限定“只提取编程语言、后端框架、数据库、中间件和云原生工具”，并要求“只返回 JSON 字符串数组，不要返回解释”；随后调用统一的 `ChatClient` 获取内容。若返回值为 `null` 或空白，抛出 `IllegalStateException`（&quot;AI returned empty resume skills&quot;）[来源: AI Meetting.md]。
+
+**3. 校验与清洗结果**
+解析返回的 JSON 数组，逐个元素校验：必须是非空字符串，否则抛出 `IllegalArgumentException`（&quot;AI resume skills must contain only non-empty strings&quot;）；对每个值 `trim` 后去重，避免同一技能重复参与后续匹配；若整体不是合法 JSON 数组，则抛出 `IllegalArgum</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 六、简历上传和解析模块 &gt; ### 简历 2.5：使用 AI 提取技术技能
+String raw = chatClient.prompt()
+.system(SYSTEM_PROMPT
++ &quot;\n只提取编程语言、后端框架、数据库、中间件和云原生工具。&quot;
++ &quot;\n只返回 JSON 字符串数组，不要返回解释。&quot;)
+.user(&quot;&quot;&quot;
+请从以下候选人的简历中提取技术技能。
+简历文本：
+%s
+&quot;&quot;&quot;.formatted(par…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(26,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(26,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="27" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#27</span>
+    <span class="q">匹配分 85.5 是什么含义？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.64 · 相关性 0.77 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">百分比形式的匹配度</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">匹配分 **85.5** 是简历与岗位之间的匹配分数，单位为**百分比**，表示该简历与目标岗位的吻合程度约为 **85.5%**。[来源: AI Meetting.md]
+
+该分数由系统按**岗位所需的技能**与**AI 从简历中提取出的技能**进行比对计算得出，并在响应体的 `detail` 字段中给出匹配详情（例如&quot;匹配技能：Java、Spring、MySQL&quot;）。[来源: AI Meetting.md]
+
+需要注意：这是接口返回的 `MatchView.matchScore` 字段值，与 AI 评分模块返回的 0.0~100.0 分数属于不同环节的分数，前者用于岗位匹配，后者用于答题评分。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 七、岗位列表和简历匹配模块 &gt; ### 岗位 2：编写岗位查询接口
+```java
+package com.example.interview.application;
+
+// 岗位匹配接口 /api/positions/{id}/match 返回的响应对象
+public record MatchView(
+// 简历 ID
+Long resumeId,
+// 岗位 ID
+Long positionId,
+// 匹配分数…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(27,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(27,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="28" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#28</span>
+    <span class="q">岗位实体类在哪个包下？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.67 · 相关性 0.82 · 精确率 0.87 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">infrastructure/mysql</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">岗位实体类 `PositionEntity` 位于 **com.example.interview.infrastructure.mysql** 包下，对应文件路径为 `src/main/java/com/example/interview/infrastructure/mysql/PositionEntity.java` [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 七、岗位列表和简历匹配模块 &gt; ### 岗位 1：创建岗位表、实体和 Mapper
+```java
+package com.example.interview.infrastructure.mysql;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(28,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(28,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="29" data-ragas="unknown">
+  <div class="head">
+    <span class="seq">#29</span>
+    <span class="q">岗位和简历谁先谁后？</span>
+    <span class="badge b-unk">RAGAS 判定：无法判定</span>
+  </div>
+  <div class="scores">忠实度 — · 相关性 0.89 · 精确率 0.68 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">先有岗位列表，再按简历算匹配</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">按知识库中的开发顺序，**简历在前，岗位在后**：第三阶段（顺序 12–19）先做&quot;简历 1–5&quot;（创建简历表、实体和 Mapper → 创建简历解析服务 ResumeParserService → 编写上传接口 → 查询已解析简历 → 前端上传简历），随后才是&quot;岗位 1–3&quot;（创建岗位表、实体和 Mapper → 编写岗位查询接口 → 编写简历匹配接口）[来源: AI Meetting.md]。
+
+原因在于：面试需要基于&quot;候选人简历&quot;和&quot;目标岗位&quot;来生成题目和评分，简历和岗位数据必须在面试流程之前就绪；先完成简历解析与岗位匹配，面试模块才能直接使用解析后的技能数据和岗位要求数据[来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 在项目根目录执行 &gt; ## 二十、把整个开发顺序再总结一次 &gt; ### 第三阶段：简历和岗位（顺序 12–19）
+```text
+简历 1：创建简历表、实体和 Mapper
+简历 2：创建简历解析服务（ResumeParserService）
+简历 3：编写上传接口
+简历 4：查询已解析简历
+简历 5：前端上传简历
+
+岗位 1：创建岗位表、实体和 Mapper
+岗位 2：编写岗位查询接口
+岗位 3：编写简历匹配接口
+```</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(29,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(29,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="30" data-ragas="unknown">
+  <div class="head">
+    <span class="seq">#30</span>
+    <span class="q">面试生命周期一共有几个状态？</span>
+    <span class="badge b-unk">RAGAS 判定：无法判定</span>
+  </div>
+  <div class="scores">忠实度 — · 相关性 0.94 · 精确率 0.50 · 召回率 0.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">7 个</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">根据状态的转移规则，面试生命周期的状态有 **7 个**：[来源: AI Meetting.md]
+
+1. `INIT`（初始）
+2. `MATCHING`（匹配中）
+3. `QUESTIONING`（出题中）
+4. `ANSWERING`（答题中）
+5. `JUDGING`（评分中）
+6. `ASKING`（追问中）
+7. `ENDED`（已结束）
+
+它们的流转关系为：`INIT + START → MATCHING`、`MATCHING + POSITION_MATCHED → QUESTIONING`、`QUESTIONING + QUESTION_READY → ANSWERING`、`ANSWERING + ANSWER_SUBMITTED → JUDGING`、`JUDGING + JUDGE_DONE → ASKING`、`ASKING + ASK_COMPLETED → QUESTIONING`；另外，`ANSWERING + TIMEOUT → JUDGING`，任意状态 + `END` → `ENDED`。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 2：创建状态、事件和快照 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt;
+状态：
+
+
+InterviewState：枚举只列出面试生命周期允许出现的状态，状态机后面会用它限制流转。
+
+```java
+package com.example.interview.domain;
+
+/**
+* 面试会话的生命周期状态（状态机驱动）
+*/
+public enum In…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(30,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(30,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="31" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#31</span>
+    <span class="q">状态机的转移表用什么结构保存？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.92 · 相关性 0.94 · 精确率 0.76 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">EnumMap</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">状态机的转移表通过**两级 Map** 保存。外层 Map 的键是 `InterviewState`，值是另一个 Map；内层 Map 的键是 `InterviewEvent`，值是目标 `InterviewState`。最外层用 `EnumMap`（专门用于枚举键）实现，结构为 `Map&lt;InterviewState, Map&lt;InterviewEvent, InterviewState&gt;&gt;` [来源: AI Meetting.md]。在 `register(from, event, to)` 中，程序先通过 `computeIfAbsent` 取出或创建当前状态对应的内层 `EnumMap&lt;InterviewEvent, InterviewState&gt;`，再调用 `put(event, to)` 写入转移目标 [来源: AI Meetting.md]。
+
+在文档中，Singleflight 的合法转移表采用同类的静态表写法，即 `private static final Map&lt;State, Set&lt;State&gt;&gt; TRANSITIONS = new EnumMap&lt;&gt;(State.class);`，用“状态 → 允许的下一批状态”来表达转移规则，新增状态时只需修改这张表 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 3：创建状态机 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt;
+// 把一条合法的状态转移写入转移表，供 advance 查询下一状态。
+private void register(
+InterviewState from,
+InterviewEvent event,
+InterviewState to
+) {
+// 一个状态可能对应多个事件，因此使用两级 M…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(31,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(31,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="32" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#32</span>
+    <span class="q">快照热数据的 TTL 是多少？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.91 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">30 分钟</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">快照热数据（Redis 热缓存）的 TTL 是 **30 分钟**，过期后由下一次访问懒加载回源。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 4：创建 MongoDB 快照仓储 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt;
+**快照访问顺序必须固定为：Redis 热缓存 -&gt; MongoDB 冷存储 -&gt; 创建 INIT。Redis key 为 `snapshot:{sessionId}`，热数据 TTL 为 30 分钟。MongoDB 命中后异步回填 Redis；MongoDB 未命中时同步写入…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(32,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(32,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="33" data-ragas="fail">
+  <div class="head">
+    <span class="seq">#33</span>
+    <span class="q">MongoDB 命中后对 Redis 做什么？</span>
+    <span class="badge b-fail">RAGAS 判定：不通过</span>
+  </div>
+  <div class="scores">忠实度 0.50 · 相关性 0.81 · 精确率 0.95 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">异步回填热缓存</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">MongoDB 命中后，会**异步回填 Redis**（不阻塞当前读取请求），并使用自定义线程池 `cacheWriter` 执行，而不是走 ForkJoinPool。 [来源: AI Meetting.md]
+
+此外，`compareAndSet` 更新成功后会淘汰 Redis，下一次读取重新懒加载最新版本。 [来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 4：创建 MongoDB 快照仓储 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt;
+**快照访问顺序必须固定为：Redis 热缓存 -&gt; MongoDB 冷存储 -&gt; 创建 INIT。Redis key 为 `snapshot:{sessionId}`，热数据 TTL 为 30 分钟。MongoDB 命中后异步回填 Redis；MongoDB 未命中时同步写入…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(33,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(33,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="34" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#34</span>
+    <span class="q">快照写回 Mongo 用什么命令保证原子？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.94 · 相关性 0.87 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">findAndModify</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">快照写回 MongoDB 使用 `MongoTemplate.findAndModify`（即 `findAndModify` 命令）来保证原子性：它把&quot;过滤 + 更新&quot;合成一条命令，由 MongoDB 保证单文档更新的原子性，过滤条件带上 `sessionId` 和期望的 `version`，只有当版本仍等于期望值时才命中并返回更新后的文档；若已被其他请求先改过则返回 null，调用方据此判定 CAS 失败。配置上使用 `FindAndModifyOptions.options().returnNew(true)` 以返回更新后的文档，成功后淘汰 Redis 缓存 [来源: AI Meetting.md]。
+
+之所以不用&quot;先查版本、再 delete + save&quot;，是因为那是三段独立的网络调用，两个并发请求会同时读到同一版本、同时通过校验，最终互相覆盖且都返回成功，乐观锁会退化为&quot;没有锁&quot; [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 4：创建 MongoDB 快照仓储 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt;
+/**
+* 期望版本 + 1 的原子写回。
+*
+* &lt;p&gt;为什么不能继续用&quot;先查版本、再 delete + save&quot;：那是三段独立的网络调用，
+* 两个并发请求会同时读到同一版本、同时通过校验，最终互相覆盖且都返回成功，
+* 乐观锁就退化成了&quot;没有锁&quot;。而提交答案、结束面试、…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(34,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(34,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="35" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#35</span>
+    <span class="q">预生成的题目以什么状态落库？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.87 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">PRE_GENERATED</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">预生成的题目会以 **`PRE_GENERATED`** 状态落库，先占住&quot;某场面试的第几题&quot;这个题号，避免并发请求各生成一道题时发生冲突（撞上 `uk_question_session_sequence` 唯一键）；等取题接口用 CAS 将其改为 `ACTIVE` 后，才允许展示给候选人作答。[来源: AI Meetting.md]
+
+另外，预生成被标记为 `ACTIVE` 就相当于&quot;用户已看过&quot;，切题时会被判定为已消费，因此不能直接以 `ACTIVE` 落库。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 一、整个项目最终要实现什么 &gt; ### 开发前先理解的几个难点 &gt; #### 4. 长会话状态治理与 CAS
+为什么状态和上下文要分开：状态是判断依据，必须能原子地比对与更新；上下文是给 AI 出题看的历史材料，允许多次覆盖。题目的取用也是同一套思路——预生成的题先以 `PRE_GENERATED` 落库占住题号，被真正取用时再用 CAS 改成 `ACTIVE`，避免并发取题时拿到还没准备好的题。要注意 CAS 和锁不是一回事：锁控…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(35,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(35,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="36" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#36</span>
+    <span class="q">取题接口优先走哪条路径？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.90 · 相关性 0.90 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">先取预生成题，没有再回退请求合并</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">取题接口优先走**后台预生成路径**：取题时先按 `max(sequence_no) + 1` 算出目标题号，命中 `PRE_GENERATED` 状态的题目后，用 CAS 将其改成 `ACTIVE` 并直接返回；只有未命中预生成题时，才回退到 `RedisSingleflight` 请求合并、现场调用 AI 生成，并以 `ACTIVE` 状态落库 [来源: AI Meetting.md]。
+
+接口入口为 `POST /api/interviews/{sessionId}/questions`，前端取题只有这一个入口 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 九、AI 出题模块 &gt; ### 模块主要目的
+根据岗位、简历、历史题目和面试状态生成当前题目，并避免并发请求导致重复出题。出题有两条路径：后台预生成服务提前把&quot;下一题&quot;以 `PRE_GENERATED` 状态写进题目表、占住题号；取题接口优先把这道预生成题用 CAS 改成 `ACTIVE` 返回，只有没命中预生成题时才回退到请求合并（Singleflight）现场调用 AI。</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(36,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(36,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="37" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#37</span>
+    <span class="q">接管服务的扫描间隔是多少？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.80 · 相关性 0.82 · 精确率 0.33 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">5 秒</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">接管服务的扫描间隔是 **5 秒**，即每 5 秒扫描一次所有已注册的待接管任务，把已到期的任务重新投递执行 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 九、AI 出题模块 &gt; ### 出题前 1.1：为 Singleflight 补齐失败分类、超时接管与请求生命周期状态机
+// ====================================================================
+// TimeoutTakeoverService - AI 调用超时接管
+// Singleflight 里的生产者失败且属于&quot;可重试&quot;时，不立刻重试，而是…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(37,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(37,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="38" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#38</span>
+    <span class="q">重投时哪些字段必须原样保留？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.73 · 相关性 0.85 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">followUp 等任务上下文原样保留</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">重投时，`JudgeTask` 中除 `retryCount` 外的字段都必须原样保留，具体包括：
+
+- **`sessionId`**（面试会话 ID）
+- **`questionId`**（题目 ID）
+- **`answer`**（答案正文）
+- **`followUp`**（追问作答标记，false=初次作答、true=追问作答），必须保留，否则追问任务会被当成初次作答错误处理 [来源: AI Meetting.md]
+
+只有 `retryCount` 递增 1，代码如下：
+
+```java
+// 重投时原样保留 followUp，只递增 retryCount
+JudgeTask retry = new JudgeTask(
+task.sessionId(), task.questionId(), task.answer(),
+task.followUp(), task.retryCount() + 1);
+```
+[来源: AI Meetting.md]
+
+另外需要注意，字段顺序上 `followUp` 插在 `retryCount` 之前，`retryCount` 仍保持末位，以维持“重试次数永远是最后一个分量”的约定 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十二、追问模块 &gt; ### 追问 4：追问作答的 is_follow_up 设计（本章重点） &gt; #### 文件 5：`JudgeTask` + `JudgeTaskPublisher`（评分队列携带 followUp）
+**`JudgeTask` 多一个 `boolean followUp`，插在 `retryCount` 之前：** `retryCount` 仍保持末位，&quot;重试次数永远是最后一个分量&quot;的约定不变。追问…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(38,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(38,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="39" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#39</span>
+    <span class="q">一次评分 AI 调用通常要多久？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.92 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">3～10 秒</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">一次评分 AI 调用通常耗时 **3～10 秒**；但在上游抖动时，单个评分经常要 **25～30 秒**才返回 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 一条评分要调 AI 3~10 秒，预取太多会让一台机器吃满整个队列，多实例分不到活。
+prefetch: 2
+concurrency: 2
+max-concurrency: 4</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(39,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(39,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="40" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#40</span>
+    <span class="q">题目状态 ACTIVE 表示什么？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 1.00 · 相关性 0.89 · 精确率 0.95 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">这道题可以作答</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">ACTIVE 表示题目可用、可展示，即这道题就是当前题、可以作答[来源: AI Meetting.md]。它对应 `interview_question.status` 列的取值之一，前端只展示 ACTIVE 状态的题目；该状态可由取题时通过 CAS 从 PRE_GENERATED 改过来，或同步兜底时直接写入[来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 九、AI 出题模块 &gt; ### 出题 3：创建题目接口并接入请求合并
+// 题目状态，前端只展示 ACTIVE 题目。
+// PRE_GENERATED 表示后台预生成、还没被取用；ACTIVE 表示这道题就是当前题、可以作答。
+String status
+) {
+}
+```
+
+---
+
+**第二步：创建 `src/main/java/com/example/interview/application/QuestionC…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(40,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(40,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="41" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#41</span>
+    <span class="q">追问一共配了几条链？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.91 · 相关性 0.87 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">三条</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">追问一共配置了 **3 条**链，按分数段区分：
+
+- **&lt;60** 走 `followUpBasicChain`（基础追问）
+- **60–79** 走 `followUpNormalChain`（常规追问）
+- **&gt;=80** 走 `followUpDeepChain`（深度追问）
+
+每条链由三个职责单一的节点串行组成：「加载上下文 → 按分数段生成追问 → 持久化」。其中 `loadQuestionContext`（加载原题与作答）和 `persistFollowUp`（幂等落库）是三条链共用的公共节点，只有中间的生成节点不同，分别为 `generateBasicFollowUp`、`generateNormalFollowUp`、`generateDeepFollowUp`；因此新增一种追问策略只需加一个生成节点加一条 `&lt;chain&gt;`，公共逻辑无需重复。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十二、追问模块 &gt; ### 追问 3：创建 LiteFlow 规则链 &gt; #### 文件 1：`src/main/resources/flow/interview.xml`
+```xml
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;flow&gt;
+&lt;!--
+追问链共 5 个节点组成三条链，每条链 3 个节点串行，
+并按&quot;公共节点 + 分数段节点&quot;复用：
+- loadQuestionCont…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(41,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(41,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="42" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#42</span>
+    <span class="q">每条追问链由几个节点串行组成？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.83 · 相关性 0.99 · 精确率 0.95 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">三个</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">每条追问链由 **3 个节点**串行组成：`loadQuestionContext`（加载原题与作答）→ 按分数段生成追问的节点（`generateBasicFollowUp` / `generateNormalFollowUp` / `generateDeepFollowUp` 之一）→ `persistFollowUp`（幂等落库）。其中前两个和后一个为三条链共用的公共节点，只有中间节点因分数段不同而不同 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 一、整个项目最终要实现什么 &gt; ### 开发前先理解的几个难点 &gt; #### 7. LiteFlow 追问链
+LiteFlow 每链由多个职责单一的节点串行组成：`loadQuestionContext`（加载原题与作答）与 `persistFollowUp`（幂等落库）是三条链共用的公共节点，只有中间按分数段生成的节点不同（`generateBasicFollowUp` / `generateNormalFollowUp` / `…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(42,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(42,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="43" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#43</span>
+    <span class="q">80 分以上走哪条追问链？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.87 · 精确率 0.81 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">深度追问链</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">**80 分及以上**（score &gt;= 80）走 **followUpDeepChain**（深度追问链），追问目标是验证边界条件、性能取舍、故障恢复与架构决策。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十二、追问模块 &gt; ### 追问 3：创建 LiteFlow 规则链 &gt; #### 文件 3：`src/main/java/com/example/interview/application/FollowUpGenerationService.java`（追问生成核心服务，完全体）
+/**
+* 生成追问并推进状态。
+*
+* @param task 追问任务，包含会话 ID、题目 ID、评分和重试次数
+*
+* &lt;p&gt;工作流…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(43,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(43,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="44" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#44</span>
+    <span class="q">分片跳号时怎么办？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.97 · 相关性 0.88 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">停下等缺失分片补齐</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">遇到分片跳号（例如 `confirmedSegments` 中已有 seg_id 0、1、3，但缺少 2）时，处理方法如下：
+
+- **停止拼接**：从最小的 seg_id 开始按升序遍历 `confirmedSegments`（底层为 TreeMap，按 key 升序），一旦发现 `entry.getKey()` 与预期的下一个 seg_id 不一致，就立即 `break` 跳出循环，不再继续拼接后续分片。[来源: AI Meetting.md]
+- **只保留连续部分**：因此最终结果只包含连续的已确认分片；例如遇到 `{0:&quot;今天&quot;, 1:&quot;天气&quot;, 3:&quot;不错&quot;}` 时，只拼出“今天天气”，不会拼接 seg_id=3 的分片，以避免跳过 seg_id=2 而导致语义断裂。[来源: AI Meetting.md]
+- **等待补齐后再重新拼接**：确认分片是按 seg_id 覆盖写入的，不会追加；当缺失的 seg_id=2 到达并确认后，下一次调用 `rebuildConfirmedSentence()` 会重新遍历，并拼接出完整的连续分片序列。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十六点一、语音转写分段去重整改 &gt; ### 核心文件 &gt; #### 文件：`TranscriptionSessionContext.java`
+Integer expected = null;  // 预期的下一个 seg_id
+
+// TreeMap 的 entrySet 按 key 升序遍历
+for (Map.Entry&lt;Integer, String&gt; entry : confirmedSegments.entry…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(44,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(44,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="45" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#45</span>
+    <span class="q">临时结果要不要落库？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.89 · 相关性 0.81 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">不落库，只给前端做实时预览</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">不需要保存到数据库。
+
+临时结果（ed=false）只用于前端实时预览，不能写入 transcript；只有 ed=true 的最终确认分片才会被拼接成完整文本并保存到数据库。[来源: AI Meetting.md]
+
+这样处理是为了防止“嗯……啊……”这类临时修正痕迹出现在最终答案中；后端按 seg_id 用 TreeMap 覆盖更新，并且只把已确认的连续分片拼成完整文本。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 一、整个项目最终要实现什么 &gt; ### 开发前先理解的几个难点 &gt; #### 8. 阿里云 NLS 分段增量去重
+实时语音识别用的是阿里云 NLS（智能语音交互）。它不像“录一段传一段”那样一次给完整结果，而是把一段话切成很多分片（seg_id）边识别边回调，而且同一个分片会先给临时结果、再给最终结果：
+
+```text
+浏览器采集麦克风音频
+-&gt; 后端签发 NLS 临时 Token（AliyunNlsTokenService），浏…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(45,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(45,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="46" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#46</span>
+    <span class="q">浏览器采集的默认采样率通常是多少？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.75 · 相关性 0.80 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">48k，需要降采样到 16k</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">浏览器 AudioContext 的默认采样率通常是 **48kHz**，项目中会先线性降采样到 16kHz 再发送 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十四、表现分析模块 &gt; ### 表现 0：语音识别获取转写文本 &gt; #### 前端语音采集与分片发送
+// 采集：AudioContext 默认采样率通常是 48k，这里线性降采样到 16k 再发
+startCapture() {
+this.audioContext = new AudioContext();
+const source = this.audioContext.createMediaStreamSource…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(46,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(46,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="47" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#47</span>
+    <span class="q">为什么不能把每次回调直接追加到字符串？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.92 · 相关性 0.78 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">会出现「我今今天去去公司」这种重复字</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">因为阿里云 NLS 的分段回调会重复返回同一片段的内容，如果每次回调都直接往字符串后面追加，就会出现“我今今天去去公司”这类重复文本。项目因此以 `seg_id` 作为 key 做覆盖写入，而不是追加；并且只拼接连续已确认的分片，一旦遇到跳号就停下来，等待缺失分片补齐。[来源: AI Meetting.md]</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 《AI Meetting》完整项目教学稿：按照正常开发顺序一步步完成 &gt; ## 一、整个项目最终要实现什么 &gt; ### 开发前先理解的几个难点 &gt; #### 8. 阿里云 NLS 分段增量去重
+关键在“覆盖而不是追加”：如果每次回调都往字符串后面接，就会出现“我今今天去去公司”这种重复。项目用 `seg_id` 作为 key 覆盖写，并且只拼接连续已确认的分片，遇到跳号就停下等缺失分片补齐。签发 Token 的 AccessKey 只留在后端，不下发到浏览器。</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(47,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(47,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="48" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#48</span>
+    <span class="q">报告有哪几个状态？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.88 · 相关性 0.84 · 精确率 1.00 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">GENERATING、COMPLETED、FAILED</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">报告共有 **3 个**状态：
+
+- **GENERATING**（生成中）
+- **COMPLETED**（已完成）
+- **FAILED**（生成失败）
+
+状态由 `status` 字段保存，默认值为 `GENERATING`，并在每次更新时同步刷新 `updated_at`；前端据此轮询判断是否继续等待，`markdown` 内容仅在 `COMPLETED` 状态下有值 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 十三、报告模块 &gt; ### 报告 1：创建报告表、实体和 Mapper &gt; #### 文件 1：`interview_report` 表（SQL）
+```sql
+-- interview_report：每场面试最终生成一份综合报告。
+-- session_id 唯一约束确保一次面试只对应一份报告。
+create table if not exists interview_report (
+id          bigi…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(48,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(48,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="49" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#49</span>
+    <span class="q">报告为什么不能同步等？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.91 · 相关性 0.97 · 精确率 0.75 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">10~30 秒的 AI 调用会被网关超时切断</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">报告不能同步等待，原因有两点：
+
+**1. 生成耗时太长，易被网关超时切断。** AI 生成一次报告需要 **10~30 秒**，如果 `POST` 请求在 HTTP 线程里同步等待 AI 返回，接口会长时间挂着、容易被网关超时切断。所以 `POST` 只做&quot;校验 + 抢占状态 + 投递任务&quot;就立即返回，前端拿到 `GENERATING` 后轮询 `GET /status`，直到 `COMPLETED` 取正文或 `FAILED` 提示重试 [来源: AI Meetting.md]。
+
+**2. `@Async` 无法在 JVM 崩溃时保住任务。** 报告和评分本来属于同一类任务：要异步、要状态、失败要能重投。`@Async` 的问题是 JVM 崩溃时任务直接蒸发，而 `report` 行还停在 `GENERATING`，没人会来救它；走队列之后，消息没 ack 就自动 requeue。另一理由是统一机制：评分已经用 RabbitMQ 了，报告再单独用线程池，等于系统里同时维护两种异步模型 [来源: AI Meetting.md]。
+
+此外，投递必须放在最后一行：只有抢占成功（或刚创建成功）才投；抢占失败说明别人已经在跑，此时再投一条只会让两份任务并发生成同一份报告，白烧一次模型调用 [来源: AI Meetting.md]。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 四、改进建议 &gt; ### 报告 4：编写报告接口与任务队列
+**为什么拆成三个接口：** AI 生成一次报告要 10~30 秒，`POST` 若在 HTTP 线程里同步等 AI，接口会长时间挂着、容易被网关超时切断。所以 `POST` 只做&quot;校验 + 抢占状态 + 投递任务&quot;就立即返回；前端拿到 `GENERATING` 后轮询 `GET /status`，直到 `COMPLETED`（拿正文渲染）或 `FAILED`（…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(49,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(49,'no',this)">答错</button>
+  </div>
+</div>
+<div class="card" data-seq="50" data-ragas="pass">
+  <div class="head">
+    <span class="seq">#50</span>
+    <span class="q">两个线程同时推进同一会话的状态会怎样？</span>
+    <span class="badge b-pass">RAGAS 判定：通过</span>
+  </div>
+  <div class="scores">忠实度 0.96 · 相关性 0.91 · 精确率 0.70 · 召回率 1.00</div>
+  <div class="row"><span class="lbl">标准答案</span><span class="gt">version 对不上的一方拒绝写入并重新加载</span></div>
+  <div class="row"><span class="lbl">模型答案</span><span class="ans">两个线程同时推进同一会话状态时，系统依靠 **CAS + version** 保证只有一个线程获胜：
+
+- 通过 `advance` 方法取当前快照、请求状态机流转，再用 CAS 保证并发下只有抢到该版本的快照能落库。返回 `false` 表示 `compareAndSet` 失败，即版本已被其它线程推进、本请求拿到的是旧快照，调用方应直接返回，不要继续基于旧快照做后续工作（比如出题），以免覆盖别人的进展。[来源: AI Meetting.md]
+- 读快照时带 `version`，写回时 CAS 比对 `version`；`version` 不一致说明中途被别人改过，系统会拒绝写入并重新加载。[来源: AI Meetting.md]
+- 此外，状态机对重复推进做了幂等处理：目标状态与当前状态相同（例如已 ENDED 的会话再次收到 END）时直接返回&quot;未变更&quot;结果，避免重复调用再写一次快照、破坏终态幂等。[来源: AI Meetting.md]
+
+因此，并发推进不会造成状态错乱：一个线程成功落库，另一个线程要么因 CAS 失败而放弃本次推进，要么在终态重复事件上被幂等短路。</span></div>
+  <div class="row"><span class="lbl">检索片段</span><div class="ctxs"><div class='ctx'><span class='ctxno'>片段 1</span># 没有它，发布那一刻 broker 挂了，消息静默丢失，而库里那条答案没人会来救。 &gt; ## 八、创建面试会话模块 &gt; ### 面试 5：编写创建和开始接口 &lt;span style=&quot;color:green&quot;&gt;✅&lt;/span&gt; &gt; #### 前置依赖：预留的空壳定义（后续章节才会完整实现） &gt; ##### 空壳 5：`src/main/java/com/example/interview/application/NextQuestionPreGeneratorService.java`
+* &lt;p&gt;为什么叫&quot;推进&quot;…</div></div></div>
+  <div class="vote">
+    <span class="lbl">人工判定</span>
+    <button class="btn ok" onclick="vote(50,'ok',this)">答对</button>
+    <button class="btn no" onclick="vote(50,'no',this)">答错</button>
+  </div>
+</div>
+</div>
+<div class="bar">
+  <span>已判 <b id="cnt">0</b>/50</span>
+  <span>一致 <b id="agree">0</b></span>
+  <span>一致率 <b id="rate">—</b></span>
+  <button class="btn" onclick="dump()">复制结果</button>
+  <span id="hint" style="color:var(--dim);font-size:12.5px"></span>
+</div>
+<script>
+const votes={};
+function vote(seq,kind,btn){
+  votes[seq]=kind;
+  const card=document.querySelector('[data-seq="'+seq+'"]');
+  card.querySelectorAll('.btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  card.classList.remove('done-ok','done-no');
+  card.classList.add(kind==='ok'?'done-ok':'done-no');
+  render();
+}
+function render(){
+  const ks=Object.keys(votes);
+  document.getElementById('cnt').textContent=ks.length;
+  let agree=0, rated=0;
+  ks.forEach(k=>{
+    const card=document.querySelector('[data-seq="'+k+'"]');
+    const ragas=card.dataset.ragas;
+    if(ragas==='unknown') return;
+    rated++;
+    const ragasPass=ragas==='pass';
+    if((votes[k]==='ok')===ragasPass) agree++;
+  });
+  document.getElementById('agree').textContent=agree;
+  document.getElementById('rate').textContent=rated?Math.round(agree/rated*100)+'%':'—';
+}
+function dump(){
+  const s=Object.keys(votes).sort((a,b)=>a-b).map(k=>k+':'+votes[k]).join(',');
+  navigator.clipboard.writeText(s).then(()=>{
+    document.getElementById('hint').textContent='已复制，粘贴给我即可';
+  },()=>{
+    document.getElementById('hint').textContent=s;
+  });
+}
+</script></body></html>
